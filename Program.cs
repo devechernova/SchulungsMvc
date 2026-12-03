@@ -1,7 +1,14 @@
+using Microsoft.EntityFrameworkCore;
+using SchulungsMvc.Data;
+
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
+// Add services to the container - Controller und Views (MVC)
 builder.Services.AddControllersWithViews();
+
+// Datenbank: SQLite
+builder.Services.AddDbContext<SchulungsContext>(options =>
+    options.UseSqlite(builder.Configuration.GetConnectionString("Schulung")));
 
 var app = builder.Build();
 
